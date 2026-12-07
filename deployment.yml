@@ -1,0 +1,21 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: emi-container
+spec:
+  replicas:3
+  selector:
+    matchlabels:
+      app: emi-container
+
+    template:
+      metadata:
+        labels:
+          app: emi-container
+
+      spec:
+        container:
+          image: emi-image:latest
+          containername: emi-container
+          Ports:
+            - cobtainerPort: 5008
