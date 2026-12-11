@@ -54,3 +54,15 @@ Open browser and open localhost:5008
 ---------------------------------------------------------------------------------------------------------------------------
 
 Dockerfile 
+
+FROM python:latest
+
+WORKDIR /app
+
+COPY ..
+
+RUN pip install -r requirement.txt
+
+EXPOSE 5008
+
+CMD['python','app.py']
