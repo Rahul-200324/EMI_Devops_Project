@@ -53,16 +53,28 @@ Open browser and open localhost:5008
 
 ---------------------------------------------------------------------------------------------------------------------------
 
-Dockerfile 
+# Docker file 
 
-FROM python:latest
+FROM Python:latest / Python:3.21
 
 WORKDIR /app
 
-COPY ..
+COPY .. or requirements.txt
 
-RUN pip install -r requirement.txt
+RUN pip install -r requirements.txt
 
 EXPOSE 5008
 
-CMD['python','app.py']
+CMD ['python','app.py']
+
+---------------------------------------------------------------------------------------------
+
+# Deployment file
+
+kind: Deployment
+apiVersion: app/v1
+metadata:
+  name: emi-deployment
+spec:
+  replicas:3
+  
