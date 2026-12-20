@@ -55,26 +55,51 @@ Open browser and open localhost:5008
 
 # Docker file 
 
-FROM Python:latest / Python:3.21
+FROM python:latest
 
 WORKDIR /app
 
-COPY .. or requirements.txt
+COPY requirements.txt
 
 RUN pip install -r requirements.txt
 
+COPY ..
+
 EXPOSE 5008
 
-CMD ['python','app.py']
+CMD['python','app']
 
----------------------------------------------------------------------------------------------
+---------------------------------------
+# Docker-compose.yaml
 
-# Deployment file
-
-kind: Deployment
-apiVersion: app/v1
-metadata:
-  name: emi-deployment
-spec:
-  replicas:3
+Service:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_Name: Emi-container
+    ports: 
+      5008:5008
+    environment:
+      MYSQL_HOST=mysql-container
+      MYSQL_USER=root
+      MYSQL_PASSWORD=root
+      MYSQL_DATABASE=root
+    depends_on:
+      mysql
+    
+    mysql:
+      image: mysql:latest
+      container-Name: mysql-container
+    ports: 
+      3306:3306
+    environment:
+      MYSQL_ROOT_PASSWORD=root
+      MYSQL_DATABASE=root
+    volume:
+      - mysql: app/data
+network:
+  mynetwork
+volume:
+  mysql
   
